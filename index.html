@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select {
+            width: 30%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        /* ✅ RADIO BUTTON SPACING FIX */
+        .gender {
+            margin-top: 5px;
+        }
+
+        .gender label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-right: 20px;
+        }
+
+        /* ✅ CHECKBOX SPACING FIX */
+        .terms-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        button {
+            width: 10%;
+            padding: 10px;
+            margin-top: 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+
+<script>
+function validateForm() {
+
+    document.querySelectorAll(".error").forEach(e => e.innerHTML = "");
+    let isValid = true;
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+    let mobile = document.getElementById("mobile").value.trim();
+    let age = document.getElementById("age").value;
+    let university = document.getElementById("university").value.trim();
+    let parentName = document.getElementById("parentName").value.trim();
+    let parentPhone = document.getElementById("parentPhone").value.trim();
+    let country = document.getElementById("country").value;
+    let gender = document.querySelector('input[name="gender"]:checked');
+    let terms = document.getElementById("terms").checked;
+
+    if (name === "") {
+        document.getElementById("nameError").innerHTML = "Name cannot be empty";
+        isValid = false;
+    }
+
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!email.match(emailPattern)) {
+        document.getElementById("emailError").innerHTML = "Enter a valid email address";
+        isValid = false;
+    }
+
+    if (password.length < 8) {
+        document.getElementById("passwordError").innerHTML = "Password must be at least 8 characters";
+        isValid = false;
+    }
+
+    if (password !== confirmPassword) {
+        document.getElementById("confirmPasswordError").innerHTML = "Passwords do not match";
+        isValid = false;
+    }
+
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        document.getElementById("mobileError").innerHTML = "Enter a valid 10-digit mobile number";
+        isValid = false;
+    }
+
+    if (age < 18 || age > 60) {
+        document.getElementById("ageError").innerHTML = "Age must be between 18 and 60";
+        isValid = false;
+    }
+
+    if (university === "") {
+        document.getElementById("universityError").innerHTML = "University name is required";
+        isValid = false;
+    }
+
+    if (parentName === "") {
+        document.getElementById("parentNameError").innerHTML = "Parent name is required";
+        isValid = false;
+    }
+
+    if (!/^[0-9]{10}$/.test(parentPhone)) {
+        document.getElementById("parentPhoneError").innerHTML = "Enter valid parent phone number";
+        isValid = false;
+    }
+
+    if (country === "") {
+        document.getElementById("countryError").innerHTML = "Please select a country";
+        isValid = false;
+    }
+
+    if (!gender) {
+        document.getElementById("genderError").innerHTML = "Please select gender";
+        isValid = false;
+    }
+
+    if (!terms) {
+        document.getElementById("termsError").innerHTML = "You must accept Terms & Conditions";
+        isValid = false;
+    }
+
+    return isValid;
+}
+</script>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>REGISTRATION FORM</h2>
+
+    <form onsubmit="return validateForm()">
+
+        <label>NAME</label>
+        <input type="text" id="name">
+        <div class="error" id="nameError"></div>
+
+        <label>EMAIL</label>
+        <input type="email" id="email">
+        <div class="error" id="emailError"></div>
+
+        <label>PASSWORD</label>
+        <input type="password" id="password">
+        <div class="error" id="passwordError"></div>
+
+        <label>CONFIRM PASSWORD</label>
+        <input type="password" id="confirmPassword">
+        <div class="error" id="confirmPasswordError"></div>
+
+        <label>MOBILE NUMBER</label>
+        <input type="text" id="mobile">
+        <div class="error" id="mobileError"></div>
+
+        <label>AGE</label>
+        <input type="number" id="age">
+        <div class="error" id="ageError"></div>
+
+        <label>UNIVERSITY NAME</label>
+        <input type="text" id="university">
+        <div class="error" id="universityError"></div>
+
+        <label>PARENT NAME</label>
+        <input type="text" id="parentName">
+        <div class="error" id="parentNameError"></div>
+
+        <label>PARENT PHONE NUMBER</label>
+        <input type="text" id="parentPhone">
+        <div class="error" id="parentPhoneError"></div>
+
+        <label>COUNTRY</label>
+        <select id="country">
+            <option value="">-- Select Country --</option>
+            <option value="India">India</option>
+            <option value="USA">USA</option>
+            <option value="UK">UK</option>
+        </select>
+        <div class="error" id="countryError"></div>
+
+        <label>GENDER</label>
+        <div class="gender">
+            <label>
+                <input type="radio" name="gender" value="Male"> Male
+            </label>
+            <label>
+                <input type="radio" name="gender" value="Female"> Female
+            </label>
+        </div>
+        <div class="error" id="genderError"></div>
+
+        <label class="terms-label">
+            <input type="checkbox" id="terms"> I accept the Terms & Conditions
+        </label>
+        <div class="error" id="termsError"></div>
+
+        <button type="submit">Register</button>
+
+    </form>
+</div>
+
+</body>
+</html>
